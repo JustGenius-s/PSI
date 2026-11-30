@@ -38,28 +38,24 @@
   <!-- Card 1: p-scope -->
   <rect x="32" y="132" width="160" height="94" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="46" y="158" class="mono" font-size="15" font-weight="600" fill="#FAFAFA">p-scope</text>
-  <text x="178" y="157" text-anchor="end" class="sans" font-size="11" fill="#71717A">定界</text>
   <text x="46" y="185" class="sans" font-size="11.5" fill="#A1A1AA">需求接入 · 准入裁决</text>
   <text x="46" y="205" class="sans" font-size="11.5" fill="#A1A1AA">迭代排期 · 验收通知</text>
 
   <!-- Card 2: p-build -->
   <rect x="264" y="132" width="160" height="94" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="278" y="158" class="mono" font-size="15" font-weight="600" fill="#FAFAFA">p-build</text>
-  <text x="410" y="157" text-anchor="end" class="sans" font-size="11" fill="#71717A">构建</text>
   <text x="278" y="185" class="sans" font-size="11.5" fill="#A1A1AA">方案 → 设计 → 实现</text>
   <text x="278" y="205" class="sans" font-size="11.5" fill="#A1A1AA">核心单测 · 核心 E2E</text>
 
   <!-- Card 3: p-stage -->
   <rect x="496" y="132" width="160" height="94" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="510" y="158" class="mono" font-size="15" font-weight="600" fill="#FAFAFA">p-stage</text>
-  <text x="642" y="157" text-anchor="end" class="sans" font-size="11" fill="#71717A">登台</text>
   <text x="510" y="185" class="sans" font-size="11.5" fill="#A1A1AA">可插拔预览部署</text>
   <text x="510" y="205" class="sans" font-size="11.5" fill="#A1A1AA">正式发布 · 回滚日志</text>
 
   <!-- Card 4: p-sense -->
   <rect x="728" y="132" width="160" height="94" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="742" y="158" class="mono" font-size="15" font-weight="600" fill="#FAFAFA">p-sense</text>
-  <text x="874" y="157" text-anchor="end" class="sans" font-size="11" fill="#71717A">感知</text>
   <text x="742" y="185" class="sans" font-size="11.5" fill="#A1A1AA">内环：黑盒验收回归</text>
   <text x="742" y="205" class="sans" font-size="11.5" fill="#A1A1AA">外环：真实探索生产</text>
 
