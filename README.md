@@ -3,21 +3,17 @@
 ### `PSI`
 
 [![License: MIT](https://img.shields.io/github/license/JustGenius-s/PSI)](./LICENSE)
-[![Stage: Designing](https://img.shields.io/badge/stage-designing-121214)](./docs/workflow.md)
+[![Stage: Designing](https://img.shields.io/badge/stage-designing-121214)](./docs/design.md)
 
 **Project Self-Improvement** — Continuous Evolution for software projects driven by AI.
 
 <div flex="true">
-  <a href="./docs/workflow.md">
-    Workflow
+  <a href="./docs/design.md">
+    Design
   </a>
   •
-  <a href="./docs/architecture.md">
-    Architecture
-  </a>
-  •
-  <a href="./docs">
-    Docs
+  <a href="./docs/contributing.md">
+    Contributing
   </a>
   •
   <a href="https://github.com/JustGenius-s/PSI/issues">
