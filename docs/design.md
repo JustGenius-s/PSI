@@ -8,29 +8,30 @@
 
 ## 整体架构
 
-```text
-               ┌──────────────────── 外环：持续演进（生产新需求 / Bug） ────────────────────┐
-               │                                                                          │
-               ▼                                                                          │
-          [ p-scope ] ◄── 冷启动原始需求 / 用户端新需求与 Bug                               │
-            定界：需求接入 · 裁决 · 排期 · 通知                                              │
-               │ Issue / Spec                                                             │
-               ▼                                                                          │
-      ┌──► [ p-build ]                                                                    │
-      │      构建：方案 → 设计 → 实现 → 轻量测试                                            │
-      │        │ Code + Test Report                                                       │
-      │        ▼                                                                          │
-      │    [ p-stage ]                                                                    │
-      │      登台：预览部署 · 正式发布 · 回滚                                               │
-      │        │ Preview / Prod Endpoint + Logs                                           │
-      │        ▼                                                                          │
-      │    [ p-sense ]                                                                    │
-      │      内环回归：原提出者黑盒验收                                                     │
-      └────────┴── [验收打回：带证据返工]                                                   │
-               │                                                                          │
-               ▼ [验收通过 → 正式发布 / 结单]                                               │
-           [ p-sense ]                                                                    │
-             外环生产：真实使用产品，发现新需求与 Bug ──────────────────────────────────────┘
+```mermaid
+flowchart TB
+    Seed(["冷启动原始需求"]) --> Scope
+
+    Scope["p-scope · 定界：需求接入 / 裁决 / 排期 / 通知"]
+    Scope -->|"Issue / Spec"| Build
+
+    subgraph Inner["内环：定向交付与验收回归"]
+        direction TB
+        Build["p-build · 构建：方案 → 设计 → 实现 → 轻量测试"]
+        Stage["p-stage · 登台：可插拔预览部署 / 正式发布 / 回滚"]
+        UAT["p-sense · 感知（内环）：原提出者黑盒验收回归"]
+        Gate{"验收通过？"}
+
+        Build -->|"变更 + 轻量测试报告"| Stage
+        Stage -->|"预览入口 + 运行日志"| UAT
+        UAT --> Gate
+        Gate -->|"打回（附客观证据）"| Build
+    end
+
+    Scope -.->|"定向验收通知"| UAT
+    Gate -->|"通过 → 正式发布 / 结单"| Explore
+    Explore["p-sense · 感知（外环）：真实使用探索，发现新需求与 Bug"]
+    Explore -->|"新需求 / Bug 提案"| Scope
 ```
 
 ### 核心设计原则
