@@ -8,31 +8,7 @@
 
 ## 整体架构
 
-```mermaid
-flowchart TB
-    Seed(["冷启动原始需求"]) --> Scope
-
-    Scope["p-scope · 定界：需求接入 / 裁决 / 排期 / 通知"]
-    Scope -->|"Issue / Spec"| Build
-
-    subgraph Inner["内环：定向交付与验收回归"]
-        direction TB
-        Build["p-build · 构建：方案 → 设计 → 实现 → 轻量测试"]
-        Stage["p-stage · 登台：可插拔预览部署 / 正式发布 / 回滚"]
-        UAT["p-sense · 感知（内环）：原提出者黑盒验收回归"]
-        Gate{"验收通过？"}
-
-        Build -->|"变更 + 轻量测试报告"| Stage
-        Stage -->|"预览入口 + 运行日志"| UAT
-        UAT --> Gate
-        Gate -->|"打回（附客观证据）"| Build
-    end
-
-    Scope -.->|"定向验收通知"| UAT
-    Gate -->|"通过 → 正式发布 / 结单"| Explore
-    Explore["p-sense · 感知（外环）：真实使用探索，发现新需求与 Bug"]
-    Explore -->|"新需求 / Bug 提案"| Scope
-```
+![PSI 整体架构](./assets/architecture.svg)
 
 ### 核心设计原则
 - **外环确定，内环自主**：模块间以强状态机与结构化产物契约流转，模块内由 Agent 自主决策。
