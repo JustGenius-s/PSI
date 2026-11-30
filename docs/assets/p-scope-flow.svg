@@ -15,17 +15,17 @@
   <!-- Background -->
   <rect width="920" height="336" fill="#121316"/>
 
-  <!-- Top Governance Anchors -->
+  <!-- Top Anchors -->
   <rect x="32" y="28" width="144" height="30" rx="4" fill="#17181D" stroke="#323540" stroke-width="1"/>
-  <text x="104" y="47" text-anchor="middle" class="sans" font-size="11.5" fill="#D4D4D8">拒绝记录</text>
+  <text x="104" y="47" text-anchor="middle" class="sans" font-size="11.5" fill="#D4D4D8">已拒记录</text>
 
   <rect x="292" y="28" width="144" height="30" rx="4" fill="#1B1D24" stroke="#464954" stroke-width="1"/>
-  <text x="364" y="47" text-anchor="middle" class="sans" font-size="11.5" fill="#E4E4E7">项目宪法（仅人可改）</text>
+  <text x="364" y="47" text-anchor="middle" class="sans" font-size="11.5" fill="#E4E4E7">项目定位（仅人可改）</text>
 
-  <!-- Top Governance Arrows -->
+  <!-- Top Arrows -->
   <path d="M 104 58 L 104 114" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
   <rect x="74" y="77" width="60" height="18" fill="#121316"/>
-  <text x="104" y="90" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">拦截重复</text>
+  <text x="104" y="90" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">挡掉重提</text>
 
   <path d="M 258 118 L 258 51 Q 258 43 250 43 L 180 43" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
   <rect x="200" y="34" width="42" height="18" fill="#121316"/>
@@ -33,24 +33,24 @@
 
   <path d="M 332 58 L 332 114" stroke="#8F94A3" stroke-width="1.15" marker-end="url(#arr-muted)"/>
   <rect x="302" y="77" width="60" height="18" fill="#121316"/>
-  <text x="332" y="90" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">裁决依据</text>
+  <text x="332" y="90" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">对照过滤</text>
 
   <!-- Main Row: 4 Core Steps -->
   <rect x="32" y="118" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
-  <text x="46" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">1. 收口去重</text>
-  <text x="46" y="174" class="sans" font-size="11.5" fill="#A1A1AA">多源归集 · 合并证据</text>
+  <text x="46" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">1. 汇总去重</text>
+  <text x="46" y="174" class="sans" font-size="11.5" fill="#A1A1AA">合入证据 · 不重复建单</text>
 
   <rect x="224" y="118" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
-  <text x="238" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">2. 准入裁决</text>
-  <text x="238" y="174" class="sans" font-size="11.5" fill="#A1A1AA">对照宪法 · P0–P3</text>
+  <text x="238" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">2. 筛选定级</text>
+  <text x="238" y="174" class="sans" font-size="11.5" fill="#A1A1AA">对照定位 · 排 P0–P3</text>
 
   <rect x="416" y="118" width="148" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
-  <text x="430" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">3. 定界派发</text>
-  <text x="430" y="174" class="sans" font-size="11.5" fill="#A1A1AA">WIP = 1 · Scope / AC</text>
+  <text x="430" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">3. 划定范围</text>
+  <text x="430" y="174" class="sans" font-size="11.5" fill="#A1A1AA">一次一单 · 写清 AC</text>
 
   <rect x="612" y="118" width="148" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
-  <text x="626" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">4. 验收闭环</text>
-  <text x="626" y="174" class="sans" font-size="11.5" fill="#A1A1AA">定向通知 · 结单 / 熔断</text>
+  <text x="626" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">4. 通知验收</text>
+  <text x="626" y="174" class="sans" font-size="11.5" fill="#A1A1AA">原提出者验货 · 关单</text>
 
   <!-- Main Forward Arrows -->
   <path d="M 176 158 L 220 158" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
@@ -70,9 +70,9 @@
   <rect x="806" y="164" width="82" height="32" rx="6" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
   <text x="847" y="184" text-anchor="middle" class="mono" font-size="11.5" fill="#A1A1AA">Escalated</text>
 
-  <!-- Bottom Row: Multi-source Input -->
+  <!-- Bottom Row: Input -->
   <rect x="32" y="254" width="144" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
-  <text x="104" y="275" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#D4D4D8">多源输入</text>
+  <text x="104" y="275" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#D4D4D8">各类需求来源</text>
   <text x="104" y="294" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">冷启动 · 探索 · Reopen</text>
   <path d="M 104 254 L 104 202" stroke="#D4D4D8" stroke-width="1.2" marker-end="url(#arr-primary)"/>
 
@@ -86,12 +86,12 @@
   <!-- Bottom Row: External Execution (p-build -> p-stage) -->
   <rect x="444" y="254" width="316" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
   <text x="602" y="276" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#D4D4D8">p-build → p-stage</text>
-  <text x="602" y="295" text-anchor="middle" class="sans" font-size="11" fill="#8F94A3">外部构建、轻测与预览环境部署</text>
+  <text x="602" y="295" text-anchor="middle" class="sans" font-size="11" fill="#8F94A3">开发、轻测并部署预览环境</text>
 
   <!-- Step 3 -> External -->
   <path d="M 490 198 L 490 250" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
   <rect x="454" y="216" width="72" height="18" fill="#121316"/>
-  <text x="490" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#D4D4D8">下发 Issue</text>
+  <text x="490" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#D4D4D8">交给开发</text>
 
   <!-- External -> Step 4 -->
   <path d="M 652 254 L 652 202" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
@@ -101,5 +101,5 @@
   <!-- Step 4 -> External (Reject Return) -->
   <path d="M 720 198 L 720 250" stroke="#8F94A3" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
   <rect x="690" y="216" width="60" height="18" fill="#121316"/>
-  <text x="720" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">打回返工</text>
+  <text x="720" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">退回重修</text>
 </svg>
