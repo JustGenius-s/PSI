@@ -8,7 +8,11 @@
 
 ## 整体架构
 
-![PSI 整体架构](./assets/architecture.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/architecture-light.svg">
+  <img alt="PSI 整体架构" src="./assets/architecture-light.svg">
+</picture>
 
 ### 核心设计原则
 - **外环确定，内环自主**：模块间以强状态机与结构化产物契约流转，模块内由 Agent 自主决策。
