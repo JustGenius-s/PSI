@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 338" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#E4E4E7"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#71717A"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="338" fill="#121316"/>
+
+  <!-- Top Row -->
+  <rect x="32" y="24" width="144" height="32" rx="4" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="104" y="44" text-anchor="middle" class="sans" font-size="11.5" fill="#A1A1AA">退回 p-scope</text>
+
+  <rect x="220" y="24" width="156" height="32" rx="4" fill="#1B1D24" stroke="#464954" stroke-width="1"/>
+  <text x="298" y="44" text-anchor="middle" class="sans" font-size="11.5" fill="#E4E4E7">仓库规范与经验</text>
+
+  <!-- Top Arrows -->
+  <path d="M 104 120 L 104 60" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="58" y="79" width="92" height="18" fill="#121316"/>
+  <text x="104" y="92" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">范围不清 / 越界</text>
+
+  <path d="M 292 56 L 292 116" stroke="#8F94A3" stroke-width="1.15" marker-end="url(#arr-muted)"/>
+  <rect x="262" y="79" width="60" height="18" fill="#121316"/>
+  <text x="292" y="92" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">遵循约束</text>
+
+  <path d="M 704 120 L 704 48 Q 704 40 696 40 L 380 40" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
+  <rect x="498" y="31" width="100" height="18" fill="#121316"/>
+  <text x="548" y="44" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">经验与约定回写</text>
+
+  <!-- Self-fix Loop -->
+  <path d="M 644 120 L 644 88 Q 644 80 636 80 L 488 80 Q 480 80 480 88 L 480 116" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
+  <rect x="522" y="71" width="80" height="18" fill="#121316"/>
+  <text x="562" y="84" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">内部修复重试</text>
+
+  <!-- Main Row: 4 Core Steps -->
+  <rect x="32" y="120" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="46" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">1. 方案</text>
+  <text x="46" y="176" class="sans" font-size="11.5" fill="#A1A1AA">对齐 AC · 确认范围</text>
+
+  <rect x="220" y="120" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="234" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">2. 设计</text>
+  <text x="234" y="176" class="sans" font-size="11.5" fill="#A1A1AA">定接口 · 划测试点</text>
+
+  <rect x="408" y="120" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="422" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">3. 实现</text>
+  <text x="422" y="176" class="sans" font-size="11.5" fill="#A1A1AA">独立分支 · 编码构建</text>
+
+  <rect x="596" y="120" width="152" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="610" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">4. 轻量测试</text>
+  <text x="610" y="176" class="sans" font-size="11.5" fill="#A1A1AA">核心单测 · 主干 E2E</text>
+
+  <!-- Main Forward Arrows -->
+  <path d="M 176 160 L 216 160" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <path d="M 364 160 L 404 160" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <path d="M 552 160 L 592 160" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+
+  <!-- Right Output -->
+  <path d="M 748 160 L 792 160" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <text x="771" y="151" text-anchor="middle" class="sans" font-size="10.5" fill="#D4D4D8">通过</text>
+  <rect x="796" y="128" width="92" height="64" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="842" y="155" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#FAFAFA">p-stage</text>
+  <text x="842" y="175" text-anchor="middle" class="sans" font-size="11" fill="#8F94A3">部署预览</text>
+
+  <!-- Bottom Row: Input from p-scope -->
+  <rect x="32" y="258" width="144" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="104" y="279" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#D4D4D8">p-scope 下发</text>
+  <text x="104" y="298" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">Issue · 范围 · AC</text>
+  <path d="M 84 258 L 84 204" stroke="#D4D4D8" stroke-width="1.2" marker-end="url(#arr-primary)"/>
+
+  <!-- Bottom Row: Rework from p-sense -->
+  <rect x="256" y="258" width="296" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="404" y="279" text-anchor="middle" class="sans" font-size="11.5" font-weight="500" fill="#D4D4D8">p-sense 验收打回（原分支返工）</text>
+  <text x="404" y="298" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">附截图 · 日志 · 复现路径</text>
+
+  <!-- Rework Arrows -->
+  <path d="M 276 258 L 276 238 Q 276 230 268 230 L 144 230 Q 136 230 136 222 L 136 204" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
+  <rect x="178" y="221" width="56" height="18" fill="#121316"/>
+  <text x="206" y="234" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">理解偏差</text>
+
+  <path d="M 332 258 L 332 204" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="304" y="221" width="56" height="18" fill="#121316"/>
+  <text x="332" y="234" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">设计问题</text>
+
+  <path d="M 480 258 L 480 204" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="452" y="221" width="56" height="18" fill="#121316"/>
+  <text x="480" y="234" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">实现问题</text>
+</svg>
