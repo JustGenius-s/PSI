@@ -47,7 +47,7 @@
 ```
 
 - **实例自包含**：单据返工重新部署时，复用 `.psi/stage/previews/<issue_id>/` 更新 `commit` 与实例状态；清理完成后仅保留状态摘要，运行日志可按 `.gitignore` 规则排除出代码库。
-- **发布与回滚真源**：`releases.yaml` 记录每次成功上线的 `release_id`、`issue_id`、`commit` 与发布时间，确保异常时能确定回滚目标。
+- **发布与回滚记录**：`releases.yaml` 记录每次成功上线的 `release_id`、`issue_id`、`commit` 与发布时间，确保异常时能准确确定回滚目标。
 
 ### 配置与适配器协议
 

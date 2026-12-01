@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 392" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#E4E4E7"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#71717A"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="392" fill="#121316"/>
+
+  <!-- Top Row: Human / Stop Gates -->
+  <rect x="28" y="24" width="152" height="34" rx="4" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="104" y="45" text-anchor="middle" class="sans" font-size="11" fill="#A1A1AA">等待人工 approve</text>
+
+  <rect x="216" y="24" width="152" height="34" rx="4" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="292" y="45" text-anchor="middle" class="sans" font-size="11" fill="#A1A1AA">暂停 · 人工排查</text>
+
+  <rect x="592" y="24" width="164" height="34" rx="4" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="674" y="45" text-anchor="middle" class="sans" font-size="11" fill="#A1A1AA">Escalated · 回收预览</text>
+
+  <rect x="794" y="24" width="98" height="34" rx="4" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="843" y="45" text-anchor="middle" class="mono" font-size="10.5" fill="#A1A1AA">RolledBack</text>
+
+  <!-- Top Gate Arrows -->
+  <path d="M 104 114 L 104 62" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="50" y="79" width="108" height="16" fill="#121316"/>
+  <text x="104" y="91" text-anchor="middle" class="mono" font-size="9.5" fill="#8F94A3">waiting_approval</text>
+
+  <path d="M 292 114 L 292 62" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="266" y="79" width="52" height="16" fill="#121316"/>
+  <text x="292" y="91" text-anchor="middle" class="mono" font-size="9.5" fill="#8F94A3">failed</text>
+
+  <path d="M 674 114 L 674 62" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="644" y="79" width="60" height="16" fill="#121316"/>
+  <text x="674" y="91" text-anchor="middle" class="mono" font-size="9.5" fill="#8F94A3">escalate</text>
+
+  <path d="M 843 114 L 843 62" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="815" y="79" width="56" height="16" fill="#121316"/>
+  <text x="843" y="91" text-anchor="middle" class="sans" font-size="10" fill="#8F94A3">发布异常</text>
+
+  <!-- Main Row: Inner Loop (WIP = 1) -->
+  <rect x="28" y="114" width="152" height="84" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="42" y="140" class="sans" font-size="13" font-weight="600" fill="#FAFAFA">1. 筛选取单</text>
+  <text x="42" y="160" class="mono" font-size="10.5" fill="#A1A1AA">p-scope</text>
+  <text x="42" y="180" class="mono" font-size="10" fill="#8F94A3">triage → next</text>
+
+  <rect x="216" y="114" width="152" height="84" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="230" y="140" class="sans" font-size="13" font-weight="600" fill="#FAFAFA">2. 开发轻测</text>
+  <text x="230" y="160" class="mono" font-size="10.5" fill="#A1A1AA">p-build</text>
+  <text x="230" y="180" class="mono" font-size="10" fill="#8F94A3">start / rework</text>
+
+  <rect x="404" y="114" width="152" height="84" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="418" y="140" class="sans" font-size="13" font-weight="600" fill="#FAFAFA">3. 预览部署</text>
+  <text x="418" y="160" class="mono" font-size="10.5" fill="#A1A1AA">p-stage · p-scope</text>
+  <text x="418" y="180" class="mono" font-size="10" fill="#8F94A3">deploy → on_staged</text>
+
+  <rect x="592" y="114" width="164" height="84" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="606" y="140" class="sans" font-size="13" font-weight="600" fill="#FAFAFA">4. 验收裁决</text>
+  <text x="606" y="160" class="mono" font-size="10.5" fill="#A1A1AA">p-sense · p-scope</text>
+  <text x="606" y="180" class="mono" font-size="10" fill="#8F94A3">verify → on_verified</text>
+
+  <rect x="794" y="114" width="98" height="84" rx="6" fill="#1B1D24" stroke="#525563" stroke-width="1.25"/>
+  <text x="843" y="142" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#FAFAFA">发布收尾</text>
+  <text x="843" y="164" text-anchor="middle" class="mono" font-size="10" fill="#D4D4D8">promote</text>
+  <text x="843" y="182" text-anchor="middle" class="mono" font-size="10" fill="#A1A1AA">cleanup</text>
+
+  <!-- Main Forward Arrows -->
+  <path d="M 180 156 L 212 156" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <path d="M 368 156 L 400 156" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <path d="M 556 156 L 588 156" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <path d="M 756 156 L 790 156" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+
+  <!-- Mid Return / Rework Paths -->
+  <!-- Step 2 -> Step 1: returned -->
+  <path d="M 244 198 L 244 226 Q 244 234 236 234 L 144 234 Q 136 234 136 226 L 136 202" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
+  <rect x="162" y="225" width="56" height="16" fill="#121316"/>
+  <text x="190" y="237" text-anchor="middle" class="mono" font-size="9.5" fill="#A1A1AA">returned</text>
+
+  <!-- Step 3 -> Step 2: stage_fail -->
+  <path d="M 456 198 L 456 226 Q 456 234 448 234 L 344 234 Q 336 234 336 226 L 336 202" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
+  <rect x="364" y="225" width="64" height="16" fill="#121316"/>
+  <text x="396" y="237" text-anchor="middle" class="mono" font-size="9.5" fill="#A1A1AA">stage_fail</text>
+
+  <!-- Step 4 -> Step 2: verify_reject -->
+  <path d="M 674 198 L 674 256 Q 674 264 666 264 L 300 264 Q 292 264 292 256 L 292 202" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
+  <rect x="444" y="255" width="84" height="16" fill="#121316"/>
+  <text x="486" y="267" text-anchor="middle" class="mono" font-size="9.5" fill="#A1A1AA">verify_reject</text>
+
+  <!-- Outer Loop Label -->
+  <text x="220" y="295" class="sans" font-size="11" font-weight="600" fill="#8F94A3">外环 · 持续探索（生产环境）</text>
+
+  <!-- Outer Loop Boxes -->
+  <rect x="520" y="308" width="216" height="58" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="628" y="332" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#D4D4D8">p-sense.explore()</text>
+  <text x="628" y="352" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">多画像探索 · 产出客观证据</text>
+
+  <rect x="220" y="308" width="216" height="58" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="328" y="332" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#D4D4D8">p-scope.ingest()</text>
+  <text x="328" y="352" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">逐条写入 Inbox 新单据</text>
+
+  <!-- Outer Loop Arrows -->
+  <path d="M 843 198 L 843 329 Q 843 337 835 337 L 740 337" stroke="#D4D4D8" stroke-width="1.2" fill="none" marker-end="url(#arr-primary)"/>
+  <rect x="786" y="254" width="114" height="16" fill="#121316"/>
+  <text x="843" y="266" text-anchor="middle" class="mono" font-size="9.5" fill="#A1A1AA">on_release / 定时</text>
+
+  <path d="M 520 337 L 440 337" stroke="#D4D4D8" stroke-width="1.2" marker-end="url(#arr-primary)"/>
+  <rect x="450" y="320" width="60" height="15" fill="#121316"/>
+  <text x="480" y="331" text-anchor="middle" class="mono" font-size="9.5" fill="#A1A1AA">findings[]</text>
+
+  <path d="M 220 337 L 80 337 Q 72 337 72 329 L 72 202" stroke="#D4D4D8" stroke-width="1.2" fill="none" marker-end="url(#arr-primary)"/>
+  <rect x="42" y="264" width="60" height="16" fill="#121316"/>
+  <text x="72" y="276" text-anchor="middle" class="sans" font-size="10" fill="#D4D4D8">进入下轮</text>
+</svg>

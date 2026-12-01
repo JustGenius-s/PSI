@@ -49,7 +49,7 @@
 
 - **单据目录统一**：不再单独设置 `inbox/` 目录。新输入在 `ingest` 时即分配单号并写入 `.psi/scope/issues/<id>/`（初始状态为 `Inbox`）。`triage` 采纳或暂缓只需更新状态，无需搬移文件；重复合并时将 `assets/` 并入目标单据并置为 `Merged`；拒绝时将摘要写入 `rejected.yaml` 并置为 `Rejected`。
 - **仓库体积控制**：YAML 与日志文本可直接纳入 Git 版本控制；二进制附件目录（`.psi/scope/issues/*/assets/`）默认可由 `.gitignore` 忽略，或按项目需要替换为外部对象存储链接。
-- **唯一状态真源**：当前活跃单据通过扫描 `.psi/scope/issues/*/issue.yaml` 中处于 `Building`、`Staged`、`Verifying` 状态的记录判定，不维护额外索引文件。每次写入先落临时文件再原子替换，并向 `.psi/scope/events.jsonl` 追加一条事件记录。
+- **以单据文件为准**：当前活跃单据直接通过扫描 `.psi/scope/issues/*/issue.yaml` 中处于 `Building`、`Staged`、`Verifying` 状态的记录判定，不额外维护索引文件。每次写入先落临时文件再原子替换，并向 `.psi/scope/events.jsonl` 追加一条事件记录。
 
 ### 配置与单据结构
 
