@@ -25,7 +25,7 @@
   <!-- Top Arrows -->
   <path d="M 104 58 L 104 114" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
   <rect x="74" y="77" width="60" height="18" fill="#121316"/>
-  <text x="104" y="90" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">挡掉重提</text>
+  <text x="104" y="90" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">过滤已拒</text>
 
   <path d="M 258 118 L 258 51 Q 258 43 250 43 L 180 43" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" fill="none" marker-end="url(#arr-muted)"/>
   <rect x="200" y="34" width="42" height="18" fill="#121316"/>
@@ -38,7 +38,7 @@
   <!-- Main Row: 4 Core Steps -->
   <rect x="32" y="118" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="46" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">1. 汇总去重</text>
-  <text x="46" y="174" class="sans" font-size="11.5" fill="#A1A1AA">合入证据 · 不重复建单</text>
+  <text x="46" y="174" class="sans" font-size="11.5" fill="#A1A1AA">合并证据 · 避免重复</text>
 
   <rect x="224" y="118" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="238" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">2. 筛选定级</text>
@@ -46,11 +46,11 @@
 
   <rect x="416" y="118" width="148" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="430" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">3. 划定范围</text>
-  <text x="430" y="174" class="sans" font-size="11.5" fill="#A1A1AA">一次一单 · 写清 AC</text>
+  <text x="430" y="174" class="sans" font-size="11.5" fill="#A1A1AA">一次一单 · 明确 AC</text>
 
   <rect x="612" y="118" width="148" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
   <text x="626" y="146" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">4. 通知验收</text>
-  <text x="626" y="174" class="sans" font-size="11.5" fill="#A1A1AA">原提出者验货 · 关单</text>
+  <text x="626" y="174" class="sans" font-size="11.5" fill="#A1A1AA">定向验收 · 发布结单</text>
 
   <!-- Main Forward Arrows -->
   <path d="M 176 158 L 220 158" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
@@ -91,7 +91,7 @@
   <!-- Step 3 -> External -->
   <path d="M 490 198 L 490 250" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
   <rect x="454" y="216" width="72" height="18" fill="#121316"/>
-  <text x="490" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#D4D4D8">交给开发</text>
+  <text x="490" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#D4D4D8">下发开发</text>
 
   <!-- External -> Step 4 -->
   <path d="M 652 254 L 652 202" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
@@ -101,5 +101,5 @@
   <!-- Step 4 -> External (Reject Return) -->
   <path d="M 720 198 L 720 250" stroke="#8F94A3" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
   <rect x="690" y="216" width="60" height="18" fill="#121316"/>
-  <text x="720" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">退回重修</text>
+  <text x="720" y="229" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">退回修改</text>
 </svg>
