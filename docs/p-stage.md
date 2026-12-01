@@ -26,31 +26,230 @@
 - **只暴露信号，不做业务判断**：`p-stage` 只负责提供可访问入口、健康状态与运行日志，不对日志内容做业务归因，也不裁决产品是否达标。
 - **及时回收临时环境**：单据完成发布、被取消或超期后，自动调用清理动作销毁预览实例，防止测试环境长期占用资源。
 
-## 适配器接口与输出
+## 技术方案
 
-项目通过自定义适配器实现以下六个生命周期动作：
+技术方案保持语言与平台无关，通过统一的外部命令 JSON 协议对接项目自定义 CD 适配器，并将预览实例与发布历史落盘在本地 `.psi/` 目录中。
+
+### 目录与存储
+
+`p-stage` 的状态与运行日志存放在 `.psi/stage/` 下，每个预览实例独立建目录，生产发布历史集中记录用于回滚：
 
 ```text
-deploy_preview(ref, deploy_notes) -> { preview_id, endpoint, metadata }
-health_check(target)              -> { ok, detail }
-collect_logs(target, window)      -> { logs }
-promote(preview_id)               -> { release_id, endpoint }
-rollback(release_id)              -> { ok, restored_release }
-teardown(preview_id)              -> { ok }
+.psi/
+├── config.yaml                  # 包含 stage 段配置（适配器命令、超时与清理策略）
+└── stage/
+    ├── adapter.sh               # 项目自定义 CD 适配器示例（可为任意可执行程序或脚本）
+    ├── releases.yaml            # 生产发布历史（当前版本与可回滚版本列表）
+    └── previews/
+        └── PSI-12/
+            ├── preview.yaml     # 预览实例元数据、入口与状态
+            └── logs/            # 部署、健康检查与运行期采集日志
 ```
 
-预览环境就绪后，回报给 `p-scope` 与 `p-sense` 的环境信息保持精简：
+- **实例自包含**：单据返工重新部署时，复用 `.psi/stage/previews/<issue_id>/` 更新 `commit` 与实例状态；清理完成后仅保留状态摘要，运行日志可按 `.gitignore` 规则排除出代码库。
+- **发布与回滚真源**：`releases.yaml` 记录每次成功上线的 `release_id`、`issue_id`、`commit` 与发布时间，确保异常时能确定回滚目标。
+
+### 配置与适配器协议
+
+`.psi/config.yaml` 中与 `p-stage` 相关的配置段：
+
+```yaml
+stage:
+  health_timeout_sec: 120        # 健康检查最大等待时长
+  health_interval_sec: 5         # 健康检查轮询间隔
+  preview_ttl_hours: 24          # 预览环境超时自动回收时长
+  adapter:
+    deploy_preview: "./.psi/stage/adapter.sh deploy-preview"
+    health_check: "./.psi/stage/adapter.sh health-check"
+    collect_logs: "./.psi/stage/adapter.sh collect-logs"
+    promote: "./.psi/stage/adapter.sh promote"
+    rollback: "./.psi/stage/adapter.sh rollback"
+    teardown: "./.psi/stage/adapter.sh teardown"
+```
+
+- **适配器调用约定**：`p-stage` 调用配置的命令时，通过标准输入（`stdin`）传入 JSON 请求体，适配器将 JSON 结果写入标准输出（`stdout`）；进程返回非零退出码视为失败，标准错误（`stderr`）自动落盘为诊断日志。任何能解析 JSON 的脚本或二进制（Shell、Node、Python、Go 等）均可直接作为适配器。
+
+预览状态文件 `.psi/stage/previews/PSI-12/preview.yaml`：
 
 ```yaml
 issue_id: PSI-12
 preview_id: prv-psi-12-01
+branch: psi/PSI-12
+commit: a1b2c3d
+state: Healthy                   # Deploying | Healthy | Failed | Promoting | Released | RolledBack | Cleaned
 endpoint: https://psi-12.preview.example.com
-health: ok
 log_handle: logs://prv-psi-12-01
-state: Healthy
+metadata:                        # 适配器透传的平台私有字段（如容器 ID、临时库名）
+  container_id: c8f1a2b3
+updated_at: 2026-12-01T10:45:00Z
 ```
 
-## 待确认
+### 接口文档
 
-- [ ] 自定义适配器的首选接入形态：声明式配置加 Shell Hook、统一 CLI 协议，还是代码插件接口？
-- [ ] 带数据库或持久化状态的项目，预览环境的测试数据初始化与重置是否提供默认模板？
+以下接口采用协议无关的 JSON 结构定义。失败时统一返回：
+
+```json
+{
+  "error": {
+    "code": "INVALID_STATE | PREVIEW_NOT_FOUND | ADAPTER_FAILED | HEALTH_CHECK_TIMEOUT | ROLLBACK_FAILED | VALIDATION_ERROR",
+    "message": "错误详情说明",
+    "log_path": ".psi/stage/previews/PSI-12/logs/deploy.log"
+  }
+}
+```
+
+#### 1. `deploy_preview`
+
+接收 `p-build` 的交付信息，调用适配器拉起或更新独立预览环境，并自动轮询执行健康检查。
+
+请求参数：
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `issue_id` | `string` | 是 | 单号 |
+| `branch` | `string` | 是 | 待部署代码分支 |
+| `commit` | `string` | 是 | 待部署 Commit 哈希 |
+| `deploy_notes` | `string` | 否 | 环境变量、迁移等部署提示，透传给适配器 |
+
+响应示例：
+
+```json
+{
+  "issue_id": "PSI-12",
+  "preview_id": "prv-psi-12-01",
+  "state": "Healthy | Failed",
+  "endpoint": "https://psi-12.preview.example.com",
+  "log_handle": "logs://prv-psi-12-01",
+  "health": {
+    "ok": true,
+    "detail": "HTTP 200 /health"
+  },
+  "log_path": null
+}
+```
+
+结果说明：
+- `state == "Healthy"`：预览环境就绪，可直接回报 `p-scope` 的 `on_staged`。
+- `state == "Failed"`：部署或健康检查超时失败，返回 `log_path` 与失败详情，供退回 `p-build` 的 `rework`（`source: "stage_fail"`）。
+
+#### 2. `health_check`
+
+对指定预览环境或生产发布实例执行一次即时健康检查。
+
+请求参数：
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `target_type` | `string` | 是 | 目标类型：`preview` 或 `release` |
+| `target_id` | `string` | 是 | `preview_id` 或 `release_id` |
+
+响应示例：
+
+```json
+{
+  "target_id": "prv-psi-12-01",
+  "ok": true,
+  "detail": "HTTP 200 /health",
+  "checked_at": "2026-12-01T10:46:00Z"
+}
+```
+
+#### 3. `collect_logs`
+
+按时间窗口采集运行期日志，供 `p-sense` 在验收打回或泛化探索时附带客观排错证据。
+
+请求参数：
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `target_type` | `string` | 是 | 目标类型：`preview` 或 `release` |
+| `target_id` | `string` | 是 | `preview_id` 或 `release_id` |
+| `window` | `string` | 是 | 时间窗口，如 `5m`、`30m` |
+| `level` | `string` | 否 | 日志级别过滤：`error`、`warn`、`all`，默认 `all` |
+
+响应示例：
+
+```json
+{
+  "target_id": "prv-psi-12-01",
+  "window": "5m",
+  "log_path": ".psi/stage/previews/PSI-12/logs/runtime-1048.log",
+  "entries": [
+    "2026-12-01T10:47:12Z ERROR POST /api/submit 500 phone validation panic"
+  ]
+}
+```
+
+#### 4. `promote`
+
+收到 `p-scope` 验收通过指令后，将预览对应的变更正式发布到生产环境并执行发布后健康检查；检查失败时自动回滚到上一稳定版本。
+
+请求参数：
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `issue_id` | `string` | 是 | 单号 |
+| `preview_id` | `string` | 是 | 已通过验收的预览环境标识 |
+| `auto_teardown` | `boolean` | 否 | 发布完成后是否自动回收预览环境，默认 `true` |
+
+响应示例：
+
+```json
+{
+  "issue_id": "PSI-12",
+  "status": "released | rolled_back",
+  "release_id": "rel-20261201-03",
+  "endpoint": "https://app.example.com",
+  "restored_release": null,
+  "preview_cleaned": true
+}
+```
+
+前置校验：对应预览环境必须处于 `Healthy`，否则返回 `INVALID_STATE`。
+
+#### 5. `rollback`
+
+将生产环境回滚至指定版本或上一个稳定版本。
+
+请求参数：
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `release_id` | `string` | 是 | 当前异常的发布版本标识 |
+| `target_release_id` | `string` | 否 | 目标回滚版本；为空时默认回滚至 `releases.yaml` 中的上一稳定版本 |
+
+响应示例：
+
+```json
+{
+  "ok": true,
+  "from_release": "rel-20261201-03",
+  "restored_release": "rel-20261201-02",
+  "health": {
+    "ok": true,
+    "detail": "HTTP 200 /health"
+  }
+}
+```
+
+#### 6. `teardown`
+
+销毁临时预览环境并释放对应运行与测试数据资源。
+
+请求参数：
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `issue_id` | `string` | 是 | 单号 |
+| `preview_id` | `string` | 是 | 待回收的预览环境标识 |
+
+响应示例：
+
+```json
+{
+  "issue_id": "PSI-12",
+  "preview_id": "prv-psi-12-01",
+  "state": "Cleaned",
+  "ok": true
+}
+```
