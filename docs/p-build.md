@@ -32,25 +32,25 @@
 
 ### 目录与存储
 
-`p-build` 在 `.psi/` 下按单号维护独立的构建目录与临时工作区，与仓库主工作树相互隔离：
+`p-build` 的全部数据存放在 `.psi/build/` 下，每张单据独占独立子目录，文档、日志与隔离工作区统一收拢在一起：
 
 ```text
 .psi/
-├── config.yaml              # 包含 build 段配置（分支前缀、测试命令、重试上限等）
-├── rules.md                 # 跨迭代沉淀的仓库架构约束与避坑经验（纳入 Git 追踪）
-├── builds/
-│   └── PSI-12/
-│       ├── build.yaml       # 构建状态、分支、Commit、测试结果与交付摘要
-│       ├── proposal.md      # 方案记录（小改动可省略）
-│       ├── design.md        # 设计与测试点记录（小改动可省略）
-│       └── logs/            # 构建与测试运行日志
-└── worktrees/
-    └── PSI-12/              # 对应分支 psi/PSI-12 的隔离 Git Worktree
+├── config.yaml                  # 全局配置（含 build 段：分支前缀、测试命令、重试上限等）
+└── build/
+    ├── rules.md                 # 跨迭代沉淀的仓库架构约束与避坑经验（纳入 Git 追踪）
+    └── issues/
+        └── PSI-12/
+            ├── build.yaml       # 构建状态、分支、Commit、测试结果与交付摘要
+            ├── proposal.md      # 方案记录（小改动可省略）
+            ├── design.md        # 设计与测试点记录（小改动可省略）
+            ├── logs/            # 构建与测试运行日志
+            └── worktree/        # 对应分支 psi/PSI-12 的隔离 Git Worktree
 ```
 
-- **工作区隔离**：每张单据基于主干创建独立分支（如 `psi/PSI-12`）并检出到 `.psi/worktrees/PSI-12/`，避免污染主工作树；返工时直接复用同一分支与工作区。
-- **经验沉淀落盘**：踩坑或新确立的工程约定追加写入 `.psi/rules.md` 并随当前分支提交，只有验收通过合并后才进入主干，避免未经验证的结论污染后续迭代。
-- **仓库体积控制**：`.psi/worktrees/` 与 `.psi/builds/*/logs/` 均列入 `.gitignore`，不进入代码库。
+- **工作区隔离**：每张单据基于主干创建独立分支（如 `psi/PSI-12`）并检出到 `.psi/build/issues/PSI-12/worktree/`，避免污染主工作树；返工时直接复用同一分支与工作区；清理时仅移除 `worktree/` 子目录，保留构建元数据与文档记录。
+- **经验沉淀落盘**：踩坑或新确立的工程约定追加写入 `.psi/build/rules.md` 并随当前分支提交，只有验收通过合并后才进入主干，避免未经验证的结论污染后续迭代。
+- **仓库体积控制**：`.psi/build/issues/*/worktree/` 与 `.psi/build/issues/*/logs/` 均列入 `.gitignore`，不进入代码库。
 
 ### 配置与构建记录
 
@@ -67,7 +67,7 @@ build:
     e2e: "npm run test:e2e"    # 主干 E2E 测试命令（可选）
 ```
 
-构建状态文件 `.psi/builds/PSI-12/build.yaml`：
+构建状态文件 `.psi/build/issues/PSI-12/build.yaml`：
 
 ```yaml
 issue_id: PSI-12
@@ -87,7 +87,7 @@ tests:
     total: 2
 summary: 补齐表单手机号非空校验并新增对应提示与单测
 deploy_notes: ""               # 可选，如新增环境变量或数据迁移说明
-lessons_added: []              # 本次写入 .psi/rules.md 的规则摘要
+lessons_added: []              # 本次写入 .psi/build/rules.md 的规则摘要
 updated_at: 2026-12-01T10:40:00Z
 ```
 
@@ -184,7 +184,7 @@ updated_at: 2026-12-01T10:40:00Z
 }
 ```
 
-前置校验：对应 `builds/<issue_id>/build.yaml` 必须存在且原分支未清理，否则返回 `BUILD_NOT_FOUND`。
+前置校验：对应 `.psi/build/issues/<issue_id>/build.yaml` 必须存在且原分支未清理，否则返回 `BUILD_NOT_FOUND`。
 
 #### 3. `status`
 

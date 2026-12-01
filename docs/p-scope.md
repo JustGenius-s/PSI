@@ -32,40 +32,42 @@
 
 ### 目录与存储
 
-`p-scope` 的全部数据存放在项目根目录的 `.psi/` 下。所有单据统一收口在 `issues/`，每张单据独占一个独立目录，元数据与附件自包含管理：
+`p-scope` 的全部数据存放在 `.psi/scope/` 下，与全局配置文件 `.psi/config.yaml` 分离。所有单据统一收口在 `issues/`，每张单据独占一个独立目录，元数据与附件自包含管理：
 
 ```text
 .psi/
-├── config.yaml            # 运行配置（WIP 上限、人工确认策略、打回阈值等）
-├── vision.md              # 项目定位与不做清单（运行时只读，仅人工修改）
-├── issues/
-│   └── PSI-12/
-│       ├── issue.yaml     # 单据元数据与状态（从 Inbox 到终态全周期复用）
-│       └── assets/        # 关联的初报、合并与打回证据资源
-├── rejected.yaml          # 已拒绝记录索引，用于去重拦截
-└── events.jsonl           # 只追加的状态流转与决策日志，用于审计与断点恢复
+├── config.yaml                # 全局配置（含 scope 段：WIP 上限、人工确认策略、打回阈值等）
+└── scope/
+    ├── vision.md              # 项目定位与不做清单（运行时只读，仅人工修改）
+    ├── rejected.yaml          # 已拒绝记录索引，用于去重拦截
+    ├── events.jsonl           # 只追加的状态流转与决策日志，用于审计与断点恢复
+    └── issues/
+        └── PSI-12/
+            ├── issue.yaml     # 单据元数据与状态（从 Inbox 到终态全周期复用）
+            └── assets/        # 关联的初报、合并与打回证据资源
 ```
 
-- **单据目录统一**：不再单独设置 `inbox/` 目录。新输入在 `ingest` 时即分配单号并写入 `issues/<id>/`（初始状态为 `Inbox`）。`triage` 采纳或暂缓只需更新状态，无需搬移文件；重复合并时将 `assets/` 并入目标单据并置为 `Merged`；拒绝时将摘要写入 `rejected.yaml` 并置为 `Rejected`。
-- **仓库体积控制**：YAML 与日志文本可直接纳入 Git 版本控制；二进制附件目录（`.psi/issues/*/assets/`）默认可由 `.gitignore` 忽略，或按项目需要替换为外部对象存储链接。
-- **唯一状态真源**：当前活跃单据通过扫描 `issues/*/issue.yaml` 中处于 `Building`、`Staged`、`Verifying` 状态的记录判定，不维护额外索引文件。每次写入先落临时文件再原子替换，并向 `events.jsonl` 追加一条事件记录。
+- **单据目录统一**：不再单独设置 `inbox/` 目录。新输入在 `ingest` 时即分配单号并写入 `.psi/scope/issues/<id>/`（初始状态为 `Inbox`）。`triage` 采纳或暂缓只需更新状态，无需搬移文件；重复合并时将 `assets/` 并入目标单据并置为 `Merged`；拒绝时将摘要写入 `rejected.yaml` 并置为 `Rejected`。
+- **仓库体积控制**：YAML 与日志文本可直接纳入 Git 版本控制；二进制附件目录（`.psi/scope/issues/*/assets/`）默认可由 `.gitignore` 忽略，或按项目需要替换为外部对象存储链接。
+- **唯一状态真源**：当前活跃单据通过扫描 `.psi/scope/issues/*/issue.yaml` 中处于 `Building`、`Staged`、`Verifying` 状态的记录判定，不维护额外索引文件。每次写入先落临时文件再原子替换，并向 `.psi/scope/events.jsonl` 追加一条事件记录。
 
 ### 配置与单据结构
 
-`.psi/config.yaml` 集中管理策略参数：
+`.psi/config.yaml` 中与 `p-scope` 相关的配置段：
 
 ```yaml
-wip_limit: 1
-max_rejects: 3                 # 连续验收打回达到上限后转 Escalated
-auto_approve:
-  bug: true
-  polish: true
-  feature: false               # 设为 true 可开启全自动实验模式
-deferred_review_interval: 5    # 每结单 N 次重新评估一次 Deferred，vision.md 变更时也会触发
-user_confirm_timeout_days: 7   # 真实用户异步确认超时天数
+scope:
+  wip_limit: 1
+  max_rejects: 3                 # 连续验收打回达到上限后转 Escalated
+  auto_approve:
+    bug: true
+    polish: true
+    feature: false               # 设为 true 可开启全自动实验模式
+  deferred_review_interval: 5    # 每结单 N 次重新评估一次 Deferred，vision.md 变更时也会触发
+  user_confirm_timeout_days: 7   # 真实用户异步确认超时天数
 ```
 
-单据文件 `.psi/issues/PSI-12/issue.yaml`：
+单据文件 `.psi/scope/issues/PSI-12/issue.yaml`：
 
 ```yaml
 id: PSI-12
@@ -90,7 +92,7 @@ created_at: 2026-12-01T10:00:00Z
 updated_at: 2026-12-01T10:15:00Z
 ```
 
-已拒绝记录 `.psi/rejected.yaml` 仅保留精简摘要，供去重检索使用：
+已拒绝记录 `.psi/scope/rejected.yaml` 仅保留精简摘要，供去重检索使用：
 
 ```yaml
 - id: REJ-03
@@ -124,7 +126,7 @@ updated_at: 2026-12-01T10:15:00Z
 | `title` | `string` | 是 | 简短标题 |
 | `problem` | `string` | 是 | 具体现象、复现步骤或需求描述 |
 | `kind_hint` | `string` | 否 | 上游建议分类：`bug`、`polish`、`feature` |
-| `assets` | `string[]` | 否 | 附件路径或 URI 列表，写入时复制或关联至 `issues/<id>/assets/` |
+| `assets` | `string[]` | 否 | 附件路径或 URI 列表，写入时复制或关联至 `.psi/scope/issues/<id>/assets/` |
 | `reopen_of` | `string` | 否 | 若为真实用户 Reopen，传入原单号，将标记为 `P0` 优先处理 |
 
 响应示例：
@@ -302,4 +304,4 @@ updated_at: 2026-12-01T10:15:00Z
 
 状态流转规则：
 - `verdict == "pass"` 且 `regression == "pass"`：返回 `action: "promote"`，单据转入 `Done`；若 `origin` 为 `user:<id>`，同步记录异步确认截止时间（不占用 `WIP`）。
-- 其余情况视为打回：将本轮 `evidence.assets` 存入 `issues/<id>/assets/` 并递增 `reject_count`；未达 `max_rejects` 时返回 `action: "rework"`（单据回 `Building`），达到上限时返回 `action: "escalate"`（单据转 `Escalated`）。
+- 其余情况视为打回：将本轮 `evidence.assets` 存入 `.psi/scope/issues/<id>/assets/` 并递增 `reject_count`；未达 `max_rejects` 时返回 `action: "rework"`（单据回 `Building`），达到上限时返回 `action: "escalate"`（单据转 `Escalated`）。
