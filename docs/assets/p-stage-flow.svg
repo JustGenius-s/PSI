@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 338" fill="none">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+    <marker id="arr-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#E4E4E7"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8.5 5 L 1 8 z" fill="#71717A"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="920" height="338" fill="#121316"/>
+
+  <!-- Top Pluggable Adapter Bar -->
+  <rect x="32" y="26" width="716" height="34" rx="5" fill="#1B1D24" stroke="#464954" stroke-width="1"/>
+  <text x="390" y="47" text-anchor="middle" class="sans" font-size="11.5" fill="#E4E4E7">自定义 CD 适配器（平台无关 · 可插拔接口）</text>
+
+  <!-- Adapter Driver Lines -->
+  <path d="M 104 60 L 104 116" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="58" y="79" width="92" height="16" fill="#121316"/>
+  <text x="104" y="91" text-anchor="middle" class="mono" font-size="10" fill="#8F94A3">deploy_preview</text>
+
+  <path d="M 292 60 L 292 116" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="252" y="79" width="80" height="16" fill="#121316"/>
+  <text x="292" y="91" text-anchor="middle" class="mono" font-size="10" fill="#8F94A3">health_check</text>
+
+  <path d="M 482 60 L 482 116" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="442" y="79" width="80" height="16" fill="#121316"/>
+  <text x="482" y="91" text-anchor="middle" class="mono" font-size="10" fill="#8F94A3">collect_logs</text>
+
+  <path d="M 674 60 L 674 116" stroke="#71717A" stroke-width="1.1" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="594" y="79" width="160" height="16" fill="#121316"/>
+  <text x="674" y="91" text-anchor="middle" class="mono" font-size="9.5" fill="#8F94A3">promote / rollback / teardown</text>
+
+  <!-- Main Row: 4 Core Steps -->
+  <rect x="32" y="120" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="46" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">1. 部署预览</text>
+  <text x="46" y="176" class="sans" font-size="11.5" fill="#A1A1AA">拉起独立预览环境</text>
+
+  <rect x="220" y="120" width="144" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="234" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">2. 健康检查</text>
+  <text x="234" y="176" class="sans" font-size="11.5" fill="#A1A1AA">确认服务就绪可用</text>
+
+  <rect x="408" y="120" width="148" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="422" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">3. 运行期观测</text>
+  <text x="422" y="176" class="sans" font-size="11.5" fill="#A1A1AA">按需采集运行日志</text>
+
+  <rect x="600" y="120" width="148" height="80" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="614" y="148" class="sans" font-size="13.5" font-weight="600" fill="#FAFAFA">4. 发布与清理</text>
+  <text x="614" y="176" class="sans" font-size="11.5" fill="#A1A1AA">正式发布 · 回收预览</text>
+
+  <!-- Main Forward Arrows -->
+  <path d="M 176 160 L 216 160" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <path d="M 364 160 L 404 160" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <text x="385" y="151" text-anchor="middle" class="sans" font-size="10.5" fill="#A1A1AA">就绪</text>
+
+  <!-- Right Outcomes -->
+  <path d="M 748 139 L 792 139" stroke="#D4D4D8" stroke-width="1.25" marker-end="url(#arr-primary)"/>
+  <text x="771" y="131" text-anchor="middle" class="sans" font-size="10" fill="#D4D4D8">正常</text>
+  <rect x="796" y="122" width="92" height="34" rx="6" fill="#191B21" stroke="#464954" stroke-width="1.2"/>
+  <text x="842" y="143" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#FAFAFA">Released</text>
+
+  <path d="M 748 182 L 792 182" stroke="#71717A" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <text x="771" y="174" text-anchor="middle" class="sans" font-size="10" fill="#8F94A3">回滚</text>
+  <rect x="796" y="165" width="92" height="34" rx="6" fill="#17181D" stroke="#3F424D" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="842" y="186" text-anchor="middle" class="mono" font-size="11" fill="#A1A1AA">RolledBack</text>
+
+  <!-- Bottom Row: p-build -->
+  <rect x="32" y="260" width="144" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="104" y="281" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#D4D4D8">p-build</text>
+  <text x="104" y="300" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">分支 · Commit · 摘要</text>
+
+  <!-- p-build -> Step 1 -->
+  <path d="M 76 260 L 76 204" stroke="#D4D4D8" stroke-width="1.2" marker-end="url(#arr-primary)"/>
+  <rect x="58" y="223" width="36" height="16" fill="#121316"/>
+  <text x="76" y="235" text-anchor="middle" class="sans" font-size="10" fill="#D4D4D8">交付</text>
+
+  <!-- Step 1 & Step 2 Fail -> p-build -->
+  <path d="M 136 200 L 136 256" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <path d="M 250 200 L 250 224 Q 250 232 242 232 L 136 232" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" fill="none"/>
+  <rect x="155" y="223" width="76" height="16" fill="#121316"/>
+  <text x="193" y="235" text-anchor="middle" class="sans" font-size="10" fill="#A1A1AA">部署/检查失败</text>
+
+  <!-- Bottom Row: p-scope & p-sense -->
+  <rect x="284" y="260" width="272" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="420" y="281" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#D4D4D8">p-scope · p-sense</text>
+  <text x="420" y="300" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">通知验收 · 访问预览 · 查询日志</text>
+
+  <!-- Step 2 -> p-scope/p-sense -->
+  <path d="M 326 200 L 326 256" stroke="#D4D4D8" stroke-width="1.2" marker-end="url(#arr-primary)"/>
+  <rect x="296" y="223" width="60" height="16" fill="#121316"/>
+  <text x="326" y="235" text-anchor="middle" class="sans" font-size="10" fill="#D4D4D8">预览入口</text>
+
+  <!-- Step 3 -> p-scope/p-sense -->
+  <path d="M 482 200 L 482 256" stroke="#8F94A3" stroke-width="1.15" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <rect x="452" y="223" width="60" height="16" fill="#121316"/>
+  <text x="482" y="235" text-anchor="middle" class="sans" font-size="10" fill="#A1A1AA">运行日志</text>
+
+  <!-- Bottom Row: p-scope release/cleanup command -->
+  <rect x="600" y="260" width="148" height="52" rx="6" fill="#17181D" stroke="#323540" stroke-width="1.1" stroke-dasharray="4 4"/>
+  <text x="674" y="281" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" fill="#D4D4D8">p-scope 指令</text>
+  <text x="674" y="300" text-anchor="middle" class="sans" font-size="10.5" fill="#8F94A3">验收通过 · 或中止单据</text>
+
+  <!-- p-scope command -> Step 4 -->
+  <path d="M 674 260 L 674 204" stroke="#D4D4D8" stroke-width="1.2" marker-end="url(#arr-primary)"/>
+  <rect x="640" y="223" width="68" height="16" fill="#121316"/>
+  <text x="674" y="235" text-anchor="middle" class="sans" font-size="10" fill="#D4D4D8">发布 / 清理</text>
+</svg>
